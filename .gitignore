@@ -26,3 +26,6 @@ project.private.config.json
 # Build outputs
 dist/
 build/
+
+# Temporary media exports
+*aigei_com.mp4
