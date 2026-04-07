@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/records/index",
+    "pages/expense/index",
+    "pages/income/index",
+    "pages/add/add",
+    "pages/my/my"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffe8ed",
+    "navigationBarTitleText": "小兔的建议",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#ff6b81",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/homee.png",
+        "selectedIconPath": "images/icons/home-.png"
+      },
+      {
+        "pagePath": "pages/add/add",
+        "text": "小兔记账",
+        "iconPath": "images/icons/homee.png",
+        "selectedIconPath": "images/icons/home-.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "images/icons/homee.png",
+        "selectedIconPath": "images/icons/home-.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

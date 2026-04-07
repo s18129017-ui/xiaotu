@@ -1,0 +1,87 @@
+<view class="cute-retro-page">
+  <!-- 顶部标题框 (黑白像素风) -->
+  <view class="hero-card retro-box">
+    <view class="hero-header">
+      <text class="hero-tag">RABBIT BOOK</text>
+      <text class="hero-date">{{currentDate}}</text>
+    </view>
+    <view class="hero-title-row">
+      <!-- 图标可替换位置: 头部小图标，修改 src -->
+      <image class="hero-title-icon" src="/images/icons/expense-mai.png" mode="aspectFit" />
+      <text class="hero-title">记一笔收入</text>
+    </view>
+  </view>
+
+  <!-- 金额面板 -->
+  <view class="panel">
+    <text class="panel-title">AMOUNT</text>
+    <view class="field-box retro-box">
+      <text class="currency-symbol">¥</text>
+      <input
+        class="retro-input"
+        type="digit"
+        placeholder="0.00"
+        placeholder-class="retro-placeholder"
+        value="{{amount}}"
+        bindinput="onAmountInput"
+      />
+    </view>
+  </view>
+
+  <!-- 收入来源 -->
+  <view class="panel">
+    <text class="panel-title">SOURCE</text>
+    <view class="category-grid">
+      <!-- 图标可替换位置: 每个收入来源图标在 data.sources[n].icon 中修改 -->
+      <view
+        class="category-item retro-box {{item.name === source ? 'is-active' : ''}}"
+        wx:for="{{sources}}"
+        wx:key="name"
+        bindtap="onSelectSource"
+        data-name="{{item.name}}"
+      >
+        <image class="cat-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注面板 -->
+  <view class="panel">
+    <text class="panel-title">NOTE</text>
+    <view class="field-box retro-box note-box">
+      <input
+        class="retro-input"
+        placeholder="输入备注..."
+        placeholder-class="retro-placeholder"
+        value="{{note}}"
+        bindinput="onNoteInput"
+      />
+    </view>
+  </view>
+
+  <!-- 小兔 AI 对话模块 -->
+  <view class="rabbit-ai-module">
+    <view class="dialog-area">
+      <!-- 图标可替换位置: 小兔头像，修改 src -->
+      <view class="avatar-box retro-box">
+        <image class="avatar-icon" src="/images/icons/expense-bunny.png" mode="aspectFit" />
+      </view>
+      <view class="chat-bubble retro-box">
+        <view class="bubble-tail"></view>
+        <text class="chat-text">{{chatText}}</text>
+      </view>
+    </view>
+
+    <view class="rabbit-btn retro-box" bindtap="refreshAiMessage">
+      <!-- 图标可替换位置: AI 按钮图标，修改 src -->
+      <image class="btn-icon" src="/images/icons/question.svg" mode="aspectFit" />
+      <text>让小兔给你建议吧</text>
+    </view>
+  </view>
+
+  <!-- 底部保存大按钮 -->
+  <view class="submit-btn retro-box {{canSubmit ? '' : 'disabled'}}" bindtap="handleSaveIncome">
+    <text>{{canSubmit ? '确认保存' : '请输入金额'}}</text>
+  </view>
+</view>

@@ -1,0 +1,401 @@
+/* 继承主页面风格 */
+page {
+  background-color: #ececec;
+  font-family: "Courier New", "Microsoft YaHei", monospace;
+  color: #111111;
+}
+
+.cute-retro-page {
+  padding: 32rpx 24rpx;
+  padding-bottom: 80rpx;
+  background-image: repeating-linear-gradient(
+      0deg,
+      #ececec 0,
+      #ececec 20rpx,
+      #e4e4e4 20rpx,
+      #e4e4e4 16rpx
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #ececec 0,
+      #ececec 14rpx,
+      #e4e4e4 14rpx,
+      #e4e4e4 16rpx
+    );
+}
+
+.retro-box {
+  background-color: #ffffff;
+  border: 4rpx solid #111111;
+  border-radius: 0;
+  box-shadow: 4rpx 4rpx 0 #111111;
+  box-sizing: border-box;
+  transition: transform 0.08s steps(2, end), box-shadow 0.08s steps(2, end);
+}
+
+.retro-box:active {
+  transform: translate(4rpx, 4rpx);
+  box-shadow: 0 0 0 #111111;
+}
+
+/* 头部样式 */
+.hero-card {
+  padding: 24rpx;
+  margin-bottom: 36rpx;
+}
+
+.hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.hero-tag {
+  font-size: 20rpx;
+  font-weight: 700;
+  background-color: #111111;
+  color: #ffffff;
+  padding: 6rpx 12rpx;
+}
+
+.hero-date {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #111111;
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.hero-title-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 12rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+.hero-title {
+  font-size: 50rpx;
+  font-weight: 700;
+  color: #111111;
+}
+
+.hero-sub {
+  display: block;
+  font-size: 22rpx;
+  color: #666666;
+}
+
+/* 用户信息编辑卡片 */
+.user-card {
+  padding: 24rpx;
+  margin-bottom: 36rpx;
+}
+
+.user-edit-section {
+  display: flex;
+  gap: 24rpx;
+}
+
+.user-avatar-box {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border: 3rpx solid #111111;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+.avatar-edit-tip {
+  position: absolute;
+  bottom: -28rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #666666;
+}
+
+.user-info-edit {
+  flex: 1;
+  margin-top: 12rpx;
+}
+
+.edit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.edit-label {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #666666;
+}
+
+.edit-input-group {
+  display: flex;
+  gap: 10rpx;
+}
+
+.edit-input {
+  flex: 1;
+  min-height: 62rpx;
+  border: 2rpx solid #111111;
+  padding: 0 12rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.edit-btn {
+  min-width: 80rpx;
+  height: 62rpx;
+  border: 2rpx solid #111111;
+  background: #111111;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+/* 本地存储统计 */
+.storage-section {
+  margin-bottom: 36rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+  letter-spacing: 1rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 20rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+}
+
+.stat-number {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.stat-sub {
+  display: block;
+  font-size: 22rpx;
+  color: #888888;
+}
+
+/* 菜单样式 */
+.menu-section {
+  margin-bottom: 36rpx;
+}
+
+.menu-group {
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  background-color: #ffffff;
+  border-bottom: 1rpx solid #ececec;
+}
+
+.menu-item:active {
+  background-color: #f3f3f3;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  width: 40rpx;
+  height: 40rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+.menu-icon-stack {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 0rpx;
+  flex-shrink: 0;
+}
+
+.menu-icon-secondary {
+  position: absolute;
+  right: 0rpx;
+  bottom: -4rpx;
+  width: 40rpx;
+  height: 40rpx;
+  opacity: 0.95;
+}
+
+.menu-title {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #888888;
+}
+
+.menu-divider {
+  height: 1rpx;
+  background-color: #ececec;
+}
+
+.menu-hint {
+  padding: 16rpx 24rpx 20rpx;
+  background: #fafafa;
+}
+
+.menu-hint text {
+  display: block;
+  font-size: 20rpx;
+  line-height: 1.5;
+  color: #777777;
+}
+
+/* 反馈横幅 */
+.feedback-banner {
+  padding: 32rpx 24rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.feedback-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.feedback-sub {
+  display: block;
+  font-size: 22rpx;
+  color: #666666;
+}
+
+/* AI模块 */
+.rabbit-ai-module {
+  margin-top: 36rpx;
+  padding: 20rpx;
+  border: 4rpx dashed #111111;
+  background-color: #f7f7f7;
+}
+
+.dialog-area {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.avatar-box {
+  width: 84rpx;
+  height: 84rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.avatar-icon {
+  width: 56rpx;
+  height: 56rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+.chat-bubble {
+  position: relative;
+  flex: 1;
+  padding: 16rpx;
+  background-color: #ffffff;
+}
+
+.chat-text {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.45;
+}
+
+.bubble-tail {
+  position: absolute;
+  left: -10rpx;
+  top: 24rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background-color: #ffffff;
+  border-left: 4rpx solid #111111;
+  border-bottom: 4rpx solid #111111;
+  transform: rotate(45deg);
+}
+
+.rabbit-btn {
+  height: 90rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.btn-icon {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 12rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+

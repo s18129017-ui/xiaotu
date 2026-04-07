@@ -1,0 +1,82 @@
+<view class="records-page">
+  <view class="hero-card retro-box">
+    <view class="hero-top">
+      <text class="hero-tag">ALL RECORDS</text>
+      <text class="hero-date">{{currentDate}}</text>
+    </view>
+    <text class="hero-title">全部记账列表</text>
+    <text class="hero-sub">当前共 {{records.length}} 条记录</text>
+  </view>
+
+  <view class="toolbar retro-box">
+    <view class="tool-item {{filterType === 'all' ? 'active' : ''}}" bindtap="onSelectFilterType" data-type="all">全部</view>
+    <view class="tool-item {{filterType === 'expense' ? 'active' : ''}}" bindtap="onSelectFilterType" data-type="expense">支出</view>
+    <view class="tool-item {{filterType === 'income' ? 'active' : ''}}" bindtap="onSelectFilterType" data-type="income">收入</view>
+  </view>
+
+  <view class="list-wrap retro-box">
+    <view class="list-head">
+      <text class="head-left">分类</text>
+      <text class="head-mid">备注</text>
+      <text class="head-right">金额</text>
+    </view>
+
+    <view class="record-item" wx:for="{{records}}" wx:key="id">
+      <view class="record-left">
+        <image class="record-icon" src="{{item.icon}}" mode="aspectFit" />
+        <view class="record-texts">
+          <text class="record-name">{{item.category}}</text>
+          <text class="record-note">{{item.note}}</text>
+          <text class="record-time">{{item.time}}</text>
+        </view>
+      </view>
+      <view class="record-right">
+        <text class="record-amount {{item.type}}">{{item.amount}}</text>
+        <view class="record-actions">
+          <text class="record-action" bindtap="onEditRecord" data-id="{{item.id}}" data-kind="{{item.kind}}">编辑</text>
+          <text class="record-action danger" bindtap="onDeleteRecord" data-id="{{item.id}}" data-kind="{{item.kind}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="record-empty" wx:if="{{!records.length}}">
+      <text>暂无记录，先去记一笔吧。</text>
+    </view>
+  </view>
+
+  <view class="bottom-tip">
+    <text>第 2 步: 支持在此页编辑和删除</text>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showEditModal}}" bindtap="closeEditModal">
+    <view class="modal-card retro-box" catchtap="noop">
+      <text class="modal-title">编辑记录</text>
+
+      <view class="modal-field">
+        <text class="modal-label">金额</text>
+        <input
+          class="modal-input"
+          type="digit"
+          placeholder="请输入金额"
+          value="{{editForm.amount}}"
+          bindinput="onEditAmountInput"
+        />
+      </view>
+
+      <view class="modal-field">
+        <text class="modal-label">备注</text>
+        <input
+          class="modal-input"
+          placeholder="请输入备注"
+          value="{{editForm.note}}"
+          bindinput="onEditNoteInput"
+        />
+      </view>
+
+      <view class="modal-actions">
+        <view class="modal-btn" bindtap="closeEditModal">取消</view>
+        <view class="modal-btn primary" bindtap="confirmEditRecord">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,121 @@
+<page class="cute-retro-page">
+  <!-- 头部标题 -->
+  <view class="hero-card retro-box">
+    <view class="hero-header">
+      <text class="hero-tag">USER PROFILE</text>
+      <text class="hero-date">{{currentDate}}</text>
+    </view>
+    <view class="hero-title-row">
+      <!-- 图标可替换位置: 标题图标，修改 src -->
+      <image class="hero-title-icon" src="/images/icons/usercenter-active.png" mode="aspectFit"></image>
+      <text class="hero-title">我的</text>
+    </view>
+    <text class="hero-sub">本地用户 · 所有数据存储在本机</text>
+  </view>
+
+  <!-- 本地用户信息卡片 -->
+  <view class="user-card retro-box">
+    <view class="user-edit-section">
+      <view class="user-avatar-box" bindtap="onEditAvatar">
+        <!-- 图标可替换位置: 用户头像，修改 src -->
+        <image class="user-avatar" src="{{userInfo.avatar || '/images/icons/avatar.png'}}" mode="aspectFit"></image>
+        <text class="avatar-edit-tip">点击修改</text>
+      </view>
+
+      <view class="user-info-edit">
+        <view class="edit-row">
+          <text class="edit-label">昵称</text>
+          <view class="edit-input-group">
+            <input class="edit-input" placeholder="输入昵称" value="{{userInfo.nickName}}" bindinput="onNickNameInput" />
+            <text class="edit-btn" bindtap="onSaveNickName">保存</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 本地存储统计 -->
+  <view class="storage-section">
+    <text class="section-title">本地数据统计</text>
+    
+    <view class="stats-grid retro-box">
+      <view class="stat-card">
+        <text class="stat-label">支出记录</text>
+        <text class="stat-number">{{localStorage.expenseCount}}</text>
+        <text class="stat-sub">¥{{localStorage.totalExpense}}</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-label">收入记录</text>
+        <text class="stat-number">{{localStorage.incomeCount}}</text>
+        <text class="stat-sub">¥{{localStorage.totalIncome}}</text>
+      </view>
+    </view>
+
+    <view class="stats-grid retro-box">
+      <view class="stat-card">
+        <text class="stat-label">最近7天支出</text>
+        <text class="stat-number">¥{{localStorage.recentExpense}}</text>
+        <text class="stat-sub">{{localStorage.recentDays}} 天有记录</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-label">本月支出</text>
+        <text class="stat-number">¥{{localStorage.monthExpense}}</text>
+        <text class="stat-sub">{{localStorage.monthDays}} 天有记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-group retro-box">
+      <view class="menu-item" bindtap="onExportData">
+        <view class="menu-left">
+          <!-- 图标可替换位置: 导出数据图标，修改 src -->
+          <image class="menu-icon" src="/images/icons/share.svg" mode="aspectFit"></image>
+          <text class="menu-title">导出本地数据</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="onImportData">
+        <view class="menu-left">
+          <!-- 图标可替换位置: 导入数据图标，修改 src -->
+          <view class="menu-icon-stack">
+            <image class="menu-icon" src="/images/icons/copy.png" mode="aspectFit"></image>
+            <image class="menu-icon-secondary" src="/images/icons/expense-bunny.png" mode="aspectFit"></image>
+          </view>
+          <text class="menu-title">导入本地数据</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-hint">
+        <text>支持导入本页导出的 CSV 文件，导入后会覆盖当前本地账单数据。</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="onClearData">
+        <view class="menu-left">
+          <!-- 图标可替换位置: 清除数据图标，修改 src -->
+          <image class="menu-icon" src="/images/icons/expense-bunny.png" mode="aspectFit"></image>
+          <text class="menu-title">清除全部数据</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="onOpenAbout">
+        <view class="menu-left">
+          <!-- 图标可替换位置: 关于图标，修改 src -->
+          <image class="menu-icon" src="/images/icons/usercenter.png" mode="aspectFit"></image>
+          <text class="menu-title">关于小兔记账</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户反馈 -->
+  <view class="feedback-banner retro-box" bindtap="onOpenFeedback">
+    <text class="feedback-title">意见反馈</text>
+    <text class="feedback-sub">你的建议帮助小兔变得更好</text>
+  </view>
+</page>

@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+# Dependencies
+node_modules/
+miniprogram/node_modules/
+cloudfunctions/**/node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# WeChat private config
+project.private.config.json
+
+# Local env / secrets
+*.env
+*.env.*
+
+# Build outputs
+dist/
+build/

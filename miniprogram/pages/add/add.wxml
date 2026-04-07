@@ -1,0 +1,280 @@
+<page class="cute-retro-page">
+  <!-- 头部标题 -->
+  <view class="hero-card retro-box">
+    <view class="hero-header">
+      <text class="hero-tag">DATA BOARD</text>
+      <text class="hero-date">{{currentDate}}</text>
+    </view>
+    <view class="hero-title-row">
+      <!-- 图标可替换位置: 页面主图标，修改 src -->
+      <image class="hero-title-icon" src="/images/icons/business-active.png" mode="aspectFit"></image>
+      <text class="hero-title">记账统计</text>
+    </view>
+    <text class="hero-sub">支持年 / 月 / 日统计，本地分析优先，AI 分析可选接入</text>
+  </view>
+
+  <!-- 时间维度切换 -->
+  <view class="tab-bar retro-box">
+    <view 
+      class="tab-item {{activeTab === 'year' ? 'is-active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="year">
+      <text>年度</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'month' ? 'is-active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="month">
+      <text>月度</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'day' ? 'is-active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="day">
+      <text>日度</text>
+    </view>
+  </view>
+
+  <!-- 周期选择 -->
+  <view class="date-picker-card retro-box" bindtap="showDatePicker">
+    <text class="picker-label">{{activeTabLabel}}</text>
+    <text class="picker-value">{{selectedDate}} ▼</text>
+  </view>
+
+  <!-- 分析模式说明 -->
+  <view class="mode-card retro-box">
+    <view class="mode-row">
+      <text class="mode-label">本地分析</text>
+      <text class="mode-value on">已启用</text>
+    </view>
+    <view class="mode-row">
+      <text class="mode-label">API 数据源</text>
+      <text class="mode-value {{apiConnected ? 'on' : 'off'}}">{{apiConnected ? '已配置' : '未配置'}}</text>
+    </view>
+    <view class="mode-row">
+      <text class="mode-label">AI 智能分析</text>
+      <switch checked="{{aiEnabled}}" disabled="{{!apiConnected}}" bindchange="onToggleAi" color="#111111" />
+    </view>
+  </view>
+
+  <!-- 总览卡片 -->
+  <view class="overview-grid">
+    <view class="overview-item retro-box">
+      <text class="overview-label">总收入</text>
+      <text class="overview-value income">¥{{totalIncome}}</text>
+    </view>
+    <view class="overview-item retro-box">
+      <text class="overview-label">总支出</text>
+      <text class="overview-value expense">¥{{totalExpense}}</text>
+    </view>
+    <view class="overview-item retro-box">
+      <text class="overview-label">结余</text>
+      <text class="overview-value {{balance > 0 ? 'income' : 'expense'}}">¥{{balance}}</text>
+    </view>
+  </view>
+
+  <!-- 本地分析占位说明 -->
+  <view class="local-note retro-box">
+    <text>{{localSummary}}</text>
+  </view>
+
+  <view class="local-insight retro-box">
+    <view class="insight-head">
+      <text class="insight-title">本地洞察</text>
+      <view class="insight-score-box">
+        <text class="insight-score-label">健康分</text>
+        <text class="insight-score-value">{{healthScore}}</text>
+        <text class="insight-score-level">{{healthLevel}}</text>
+      </view>
+    </view>
+    <view class="insight-list">
+      <block wx:if="{{localInsights.length > 0}}">
+        <block wx:for="{{localInsights}}" wx:key="index">
+          <view class="insight-item">
+            <text class="insight-dot">■</text>
+            <text class="insight-text">{{item}}</text>
+          </view>
+        </block>
+      </block>
+      <text class="insight-empty" wx:else>暂无足够账单数据，继续记账后将生成更稳定洞察。</text>
+    </view>
+  </view>
+
+  <!-- 支出分类统计表 -->
+  <view class="panel">
+    <text class="panel-title">支出分类统计</text>
+    <view class="stats-table retro-box">
+      <view class="table-header">
+        <text class="col-category">分类</text>
+        <text class="col-amount">金额(¥)</text>
+        <text class="col-percent">占比</text>
+      </view>
+      <view class="table-body">
+        <block wx:for="{{expenseCategories}}" wx:key="index">
+          <view class="table-row">
+            <view class="col-category">
+              <!-- 图标可替换位置: 支出分类图标，修改 data.expenseCategories[n].icon -->
+              <image class="table-icon" src="{{item.icon}}" mode="aspectFit"></image>
+              <text>{{item.name}}</text>
+            </view>
+            <text class="col-amount">{{item.amount}}</text>
+            <view class="col-percent">
+              <view class="percent-bar-bg">
+                <view class="percent-bar" style="width: {{item.percent}}%"></view>
+              </view>
+              <text class="percent-text">{{item.percent}}%</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收入分类统计表 -->
+  <view class="panel" wx:if="{{incomeCategories.length > 0}}">
+    <text class="panel-title">收入分类统计</text>
+    <view class="stats-table retro-box">
+      <view class="table-header">
+        <text class="col-category">分类</text>
+        <text class="col-amount">金额(¥)</text>
+        <text class="col-percent">占比</text>
+      </view>
+      <view class="table-body">
+        <block wx:for="{{incomeCategories}}" wx:key="index">
+          <view class="table-row">
+            <view class="col-category">
+              <!-- 图标可替换位置: 收入分类图标，修改 data.incomeCategories[n].icon -->
+              <image class="table-icon" src="{{item.icon}}" mode="aspectFit"></image>
+              <text>{{item.name}}</text>
+            </view>
+            <text class="col-amount">{{item.amount}}</text>
+            <view class="col-percent">
+              <view class="percent-bar-bg">
+                <view class="percent-bar income-bar" style="width: {{item.percent}}%;"></view>
+              </view>
+              <text class="percent-text">{{item.percent}}%</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 趋势图 -->
+  <view class="panel">
+    <view class="trend-head">
+      <text class="panel-title">趋势预览</text>
+      <view class="trend-type-switch retro-box">
+        <view
+          class="trend-type-item {{trendType === 'expense' ? 'is-active' : ''}}"
+          bindtap="onSwitchTrendType"
+          data-type="expense">
+          支出
+        </view>
+        <view
+          class="trend-type-item {{trendType === 'income' ? 'is-active' : ''}}"
+          bindtap="onSwitchTrendType"
+          data-type="income">
+          收入
+        </view>
+      </view>
+    </view>
+
+    <view class="compare-grid">
+      <view class="compare-item retro-box">
+        <text class="compare-label">{{comparePrimaryLabel}}</text>
+        <text class="compare-value {{comparePrimaryDirection}}">¥{{comparePrimaryValue}}</text>
+        <text class="compare-rate {{comparePrimaryDirection}}">{{comparePrimaryRate}}%</text>
+      </view>
+      <view class="compare-item retro-box">
+        <text class="compare-label">{{compareSecondaryLabel}}</text>
+        <text class="compare-value {{compareSecondaryDirection}}">¥{{compareSecondaryValue}}</text>
+        <text class="compare-rate {{compareSecondaryDirection}}">{{compareSecondaryRate}}%</text>
+      </view>
+    </view>
+
+    <view class="trend-chart retro-box">
+      <view class="chart-bars">
+        <block wx:for="{{trendData}}" wx:key="index">
+          <view class="bar-item">
+            <view class="bar-column">
+              <view class="bar" style="height: {{item.height}}rpx;"></view>
+            </view>
+            <text class="bar-label">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI分析模块 -->
+  <view class="rabbit-ai-module">
+    <view class="dialog-area">
+      <view class="avatar-box retro-box">
+        <!-- 图标可替换位置: AI 头像，修改 src -->
+        <image class="avatar-icon" src="/images/icons/expense-bunny.png" mode="aspectFit"></image>
+      </view>
+      <view class="chat-bubble retro-box">
+        <view class="bubble-tail"></view>
+        <text class="chat-text">{{aiAnalysis}}</text>
+      </view>
+    </view>
+    <view class="rabbit-btn retro-box" bindtap="onWakeRabbit">
+      <!-- 图标可替换位置: AI 唤醒按钮图标，修改 src -->
+      <image class="btn-icon" src="/images/icons/copy.png" mode="aspectFit"></image>
+      <text>唤醒小兔</text>
+    </view>
+
+    <view class="rabbit-sub-btn" bindtap="refreshAnalysis">
+      <text>使用当前配置重新分析</text>
+    </view>
+  </view>
+
+  <view class="api-modal-mask" wx:if="{{apiConfigVisible}}" catchtouchmove="noop">
+    <view class="api-modal retro-box">
+      <view class="api-modal-head">
+        <text class="api-modal-title">唤醒小兔</text>
+        <text class="api-close" bindtap="onCloseApiConfig">×</text>
+      </view>
+
+      <view class="api-form-item">
+        <text class="api-form-label">API URL</text>
+        <input
+          class="api-input"
+          placeholder="https://api.deepseek.com"
+          value="{{apiBaseUrl}}"
+          bindinput="onApiBaseUrlInput"
+        />
+      </view>
+
+      <view class="api-form-item">
+        <text class="api-form-label">API Key</text>
+        <input
+          class="api-input"
+          password="true"
+          placeholder="sk-xxxx"
+          value="{{apiKey}}"
+          bindinput="onApiKeyInput"
+        />
+      </view>
+
+      <view class="api-form-item">
+        <text class="api-form-label">当前模型</text>
+        <text class="api-model-text">{{selectedModel || '未选择'}}</text>
+      </view>
+
+      <view class="api-action-row">
+        <view class="api-action-btn" bindtap="onFetchModels">
+          <text>{{modelLoading ? '拉取中...' : '拉取模型'}}</text>
+        </view>
+        <view class="api-action-btn" bindtap="onPickModel">
+          <text>选择模型</text>
+        </view>
+      </view>
+
+      <view class="api-submit-btn" bindtap="onSaveApiConfig">
+        <text>保存并调用</text>
+      </view>
+    </view>
+  </view>
+</page>

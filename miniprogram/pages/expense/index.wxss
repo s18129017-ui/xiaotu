@@ -1,0 +1,230 @@
+page {
+  background-color: #ececec;
+  font-family: "Courier New", "Microsoft YaHei", monospace;
+  color: #111111;
+}
+
+.cute-retro-page {
+  padding: 32rpx 24rpx;
+  padding-bottom: 80rpx;
+  background-image: repeating-linear-gradient(
+      0deg,
+      #ececec 0,
+      #ececec 20rpx,
+      #e4e4e4 20rpx,
+      #e4e4e4 16rpx
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #ececec 0,
+      #ececec 14rpx,
+      #e4e4e4 14rpx,
+      #e4e4e4 16rpx
+    );
+}
+
+.retro-box {
+  background-color: #ffffff;
+  border: 4rpx solid #111111;
+  border-radius: 0;
+  box-shadow: 4rpx 4rpx 0 #111111;
+  box-sizing: border-box;
+  transition: transform 0.08s steps(2, end), box-shadow 0.08s steps(2, end);
+}
+.retro-box:active {
+  transform: translate(4rpx, 4rpx);
+  box-shadow: 0 0 0 #111111;
+}
+
+.hero-card {
+  padding: 24rpx;
+  margin-bottom: 36rpx;
+  background-color: #ffffff;
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.hero-tag {
+  font-size: 20rpx;
+  font-weight: 700;
+  background-color: #111111;
+  color: #ffffff;
+  padding: 6rpx 12rpx;
+}
+.hero-date {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #111111;
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.hero-title-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 12rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+.hero-title {
+  font-size: 50rpx;
+  font-weight: 700;
+  color: #111111;
+}
+
+.panel {
+  margin-bottom: 28rpx;
+}
+.panel-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 12rpx;
+  color: #111111;
+  margin-left: 4rpx;
+  letter-spacing: 1rpx;
+}
+
+.field-box {
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  height: 100rpx;
+}
+.currency-symbol {
+  font-size: 44rpx;
+  font-weight: 700;
+  margin-right: 12rpx;
+}
+.retro-input {
+  flex: 1;
+  font-size: 32rpx;
+  height: 100%;
+  font-weight: 700;
+}
+.retro-placeholder {
+  color: #888888;
+  font-weight: normal;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+}
+.category-item {
+  height: 124rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+.cat-icon {
+  width: 50rpx;
+  height: 50rpx;
+  margin-bottom: 10rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+.category-item.is-active {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.rabbit-ai-module {
+  margin-top: 36rpx;
+  margin-bottom: 36rpx;
+  padding: 20rpx;
+  border: 4rpx dashed #111111;
+  background-color: #f7f7f7;
+}
+
+.dialog-area {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.avatar-box {
+  width: 84rpx;
+  height: 84rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.avatar-icon {
+  width: 56rpx;
+  height: 56rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+.chat-bubble {
+  position: relative;
+  flex: 1;
+  padding: 16rpx;
+  background-color: #ffffff;
+}
+.chat-text {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.45;
+}
+
+.bubble-tail {
+  position: absolute;
+  left: -10rpx;
+  top: 24rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background-color: #ffffff;
+  border-left: 4rpx solid #111111;
+  border-bottom: 4rpx solid #111111;
+  transform: rotate(45deg);
+}
+
+.rabbit-btn {
+  height: 90rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.btn-icon {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 12rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+.submit-btn {
+  height: 110rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36rpx;
+  font-weight: 700;
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.submit-btn.disabled {
+  opacity: 0.55;
+}

@@ -1,0 +1,286 @@
+page {
+  background-color: #ececec;
+  font-family: "Courier New", "Microsoft YaHei", monospace;
+  color: #111111;
+}
+
+.records-page {
+  min-height: 100vh;
+  padding: 30rpx 22rpx 80rpx;
+  box-sizing: border-box;
+  background-image: repeating-linear-gradient(
+      0deg,
+      #ececec 0,
+      #ececec 18rpx,
+      #e4e4e4 18rpx,
+      #e4e4e4 20rpx
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #ececec 0,
+      #ececec 18rpx,
+      #e4e4e4 18rpx,
+      #e4e4e4 20rpx
+    );
+}
+
+.retro-box {
+  background: #ffffff;
+  border: 4rpx solid #111111;
+  box-shadow: 4rpx 4rpx 0 #111111;
+  box-sizing: border-box;
+}
+
+.hero-card {
+  padding: 22rpx;
+  margin-bottom: 20rpx;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.hero-tag {
+  font-size: 20rpx;
+  color: #ffffff;
+  background: #111111;
+  padding: 4rpx 10rpx;
+  font-weight: 700;
+}
+
+.hero-date {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.hero-title {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #666666;
+}
+
+.toolbar {
+  display: flex;
+  margin-bottom: 18rpx;
+}
+
+.tool-item {
+  flex: 1;
+  height: 66rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2rpx solid #111111;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.tool-item:last-child {
+  border-right: none;
+}
+
+.tool-item.active {
+  background: #111111;
+  color: #ffffff;
+}
+
+.list-wrap {
+  padding: 0 16rpx;
+}
+
+.list-head {
+  height: 66rpx;
+  display: flex;
+  align-items: center;
+  border-bottom: 3rpx solid #111111;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.head-left {
+  width: 96rpx;
+}
+
+.head-mid {
+  flex: 1;
+}
+
+.head-right {
+  width: 140rpx;
+  text-align: right;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 110rpx;
+  border-bottom: 2rpx dashed #9a9a9a;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-empty {
+  min-height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #666666;
+}
+
+.record-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.record-icon {
+  width: 42rpx;
+  height: 42rpx;
+  margin-right: 10rpx;
+  image-rendering: pixelated;
+  filter: grayscale(100%) contrast(180%);
+}
+
+.record-texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.record-name {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.record-note {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: #666666;
+}
+
+.record-time {
+  margin-top: 2rpx;
+  font-size: 18rpx;
+  color: #888888;
+}
+
+.record-amount {
+  width: 140rpx;
+  text-align: right;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.record-right {
+  width: 160rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.record-actions {
+  margin-top: 8rpx;
+  display: flex;
+  gap: 12rpx;
+}
+
+.record-action {
+  font-size: 20rpx;
+  text-decoration: underline;
+}
+
+.record-action.danger {
+  color: #9b1c1c;
+}
+
+.record-amount.out {
+  color: #bd678f;
+}
+
+.record-amount.in {
+  color: #2c7f58;
+}
+
+.bottom-tip {
+  margin-top: 18rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #666666;
+}
+
+.modal-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+
+.modal-card {
+  width: 620rpx;
+  padding: 24rpx;
+}
+
+.modal-title {
+  display: block;
+  margin-bottom: 16rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.modal-field {
+  margin-bottom: 14rpx;
+}
+
+.modal-label {
+  display: block;
+  margin-bottom: 8rpx;
+  font-size: 22rpx;
+}
+
+.modal-input {
+  height: 74rpx;
+  border: 3rpx solid #111111;
+  padding: 0 12rpx;
+  box-sizing: border-box;
+  font-size: 24rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 10rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 72rpx;
+  border: 3rpx solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.modal-btn.primary {
+  background: #111111;
+  color: #ffffff;
+}
